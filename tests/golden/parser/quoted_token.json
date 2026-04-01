@@ -1,0 +1,11 @@
+{
+  "raw_text": "The value is \"v2\".",
+  "expected": {
+    "parsed_prediction": "v2",
+    "parse_method": "quoted_token",
+    "parse_success": true,
+    "parser_notes": [
+      "formatting_noise"
+    ]
+  }
+}

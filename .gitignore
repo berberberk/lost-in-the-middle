@@ -205,3 +205,45 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# macOS
+.DS_Store
+
+# Local duplicate output roots created by ad hoc runs
+/logs/
+/metrics/
+/plots/
+/predictions/
+/reports/
+/scored/
+
+# LaTeX build products
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.run.xml
+paper/*.synctex.gz
+paper/*.toc
+*.md
+!README.md
+
+# Convenience manifests and test-generated local manifests
+data/manifests/*_latest.json
+data/manifests/subset_custom_*.json
+data/manifests/*.json
+
+# Regenerable data products
+data/raw/
+data/generated/
+data/subsets/
+
+# Reviewer-facing outputs: keep only curated artifacts
+outputs/*
+!outputs/curated/
+!outputs/curated/**

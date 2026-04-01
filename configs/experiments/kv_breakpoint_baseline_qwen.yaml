@@ -1,0 +1,31 @@
+config_version: 1
+experiment_name: kv_breakpoint_baseline_qwen
+run_group: litm_repro_v1
+seed: 42
+
+model_config: configs/models/qwen_72b_openrouter.yaml
+prompt_config: configs/prompts/baseline.yaml
+
+subset:
+  name: breakpoint_edge_middle_140_300_600_1200
+  kind: breakpoint
+  lengths: [140, 300, 600, 1200]
+  n_per_position: 100
+
+input:
+  path: data/subsets/kv/breakpoint_edge_middle_140_300_600_1200.jsonl
+  num_keys: 1200
+
+evaluation:
+  metric_primary: exact_match
+  metric_secondary: normalized_exact_match
+
+logging:
+  save_prompts: true
+  save_raw_responses: true
+  save_usage: true
+  sample_debug_examples: 20
+
+cost_control:
+  max_total_cost_usd: 60.0
+  stop_on_error_rate: 0.30

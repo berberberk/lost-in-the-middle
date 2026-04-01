@@ -1,0 +1,32 @@
+config_version: 1
+experiment_name: kv_1200_query_aware_gemini_5x50
+run_group: litm_repro_v1
+seed: 42
+
+model_config: configs/models/gemini_flash_lite_openrouter.yaml
+prompt_config: configs/prompts/query_aware.yaml
+
+subset:
+  name: main_1200_5x50
+  kind: single
+  num_keys: 1200
+  positions: [0, 299, 599, 899, 1199]
+  n_per_position: 50
+
+input:
+  path: data/subsets/kv/main_1200_5x50.jsonl
+  num_keys: 1200
+
+evaluation:
+  metric_primary: exact_match
+  metric_secondary: normalized_exact_match
+
+logging:
+  save_prompts: true
+  save_raw_responses: true
+  save_usage: true
+  sample_debug_examples: 20
+
+cost_control:
+  max_total_cost_usd: 3.0
+  stop_on_error_rate: 0.30

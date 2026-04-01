@@ -1,0 +1,11 @@
+{
+  "raw_text": "The answer is 123e4567-e89b-12d3-a456-426614174000.",
+  "expected": {
+    "parsed_prediction": "123e4567-e89b-12d3-a456-426614174000",
+    "parse_method": "uuid_pattern",
+    "parse_success": true,
+    "parser_notes": [
+      "formatting_noise"
+    ]
+  }
+}

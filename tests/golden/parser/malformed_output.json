@@ -1,0 +1,11 @@
+{
+  "raw_text": "I cannot determine the value from the provided context.",
+  "expected": {
+    "parsed_prediction": null,
+    "parse_method": "fallback_cleaned",
+    "parse_success": false,
+    "parser_notes": [
+      "malformed_answer"
+    ]
+  }
+}

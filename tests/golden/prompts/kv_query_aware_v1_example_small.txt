@@ -1,0 +1,12 @@
+Find the value associated with this key: k2
+Return only the value string and nothing else.
+
+JSON:
+{
+  "k0": "v0",
+  "k1": "v1",
+  "k2": "v2",
+  "k3": "v3"
+}
+
+Again, return the value associated with this key: k2

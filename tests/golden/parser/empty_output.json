@@ -1,0 +1,11 @@
+{
+  "raw_text": " \n\t ",
+  "expected": {
+    "parsed_prediction": null,
+    "parse_method": "empty",
+    "parse_success": false,
+    "parser_notes": [
+      "empty_response"
+    ]
+  }
+}

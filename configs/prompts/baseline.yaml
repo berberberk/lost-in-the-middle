@@ -1,0 +1,13 @@
+config_version: 1
+prompt_name: baseline
+mode: baseline
+template_name: kv_baseline_v1
+template_version: kv_baseline_v1
+
+instructions:
+  task: You are given key-value records and a target key.
+  format: Return only the value string and nothing else.
+
+output_constraints:
+  return_only_value: true
+  forbid_explanations: true

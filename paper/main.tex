@@ -1,0 +1,86 @@
+\documentclass[11pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{url}
+\usepackage{titlesec}
+
+\setlength{\columnsep}{0.25in}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\graphicspath{{../outputs/plots/abstract/}{./}}
+
+\titlespacing*{\section}{0pt}{0.2\baselineskip}{0.3\baselineskip}
+\titlespacing*{\subsection}{0pt}{0.5\baselineskip}{0.25\baselineskip}
+
+\title{Focused Reproduction of the Key-Value Retrieval Experiment from\\ \textit{Lost in the Middle}}
+\author{Taras Pedchenko \\
+Sber \\
+\texttt{pedchenkoti@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a focused reproduction of the synthetic key-value retrieval experiment from Liu et al.~\cite{liu2024lost} under API-based compute constraints. Using deterministic five-position sweeps and exact-match evaluation, we recover the paper's central positional effect on Gemini 2.0 Flash-Lite: edge-minus-middle gaps of 3.0 percentage points at 140 keys and 3.8 points at 300 keys. On a harder 1200-key extension, the gap grows to 16.7 points. Re-evaluating query-aware contextualization, where the retrieval query is given before the full key-value context rather than only after it, removes the gap entirely at both 300 and 1200 keys in our runs. A 300-key baseline on Llama 3.3 70B yields only a 0.5-point gap, suggesting that the phenomenon remains reproducible but is strongly model-dependent. We discuss model mismatch, API-serving variance, and the limits of our budget-constrained setup.
+\end{abstract}
+
+\section{Original Paper and Scope}
+Liu et al.~\cite{liu2024lost} study how language models use long input contexts in multi-document question answering and synthetic key-value retrieval. Their central qualitative claim is positional: performance is often best when relevant information appears near the beginning or end of the context and worse when the same information is moved to the middle. We focus on the key-value retrieval track because it isolates positional access while remaining feasible under a limited API budget.
+
+Rather than attempting a full-paper replication, we reproduce the key-value positional sweep and add two small extensions: a harder 1200-key setting and a re-evaluation of query-aware contextualization in our serving setup.
+
+\section{Reproduction Setting}
+We built a deterministic script-based pipeline that canonicalizes the official KV data, runs fixed five-position sweeps, and exports predictions, exact-match metrics, plots, and per-run metadata.
+
+We evaluate five evenly spaced target positions per context length: 100 examples per position for 140 and 300 keys, and 50 per position for 1200 keys. Gemini 2.0 Flash-Lite via OpenRouter serves as the primary model, while Llama 3.3 70B is used only for a 300-key model-dependence check. Query-aware prompting is re-evaluated on the same five-position sweeps at 300 and 1200 keys.
+
+\section{Results}
+The main qualitative effect reproduces. On Gemini, baseline exact-match accuracy is 98.2\% at 140 keys and 96.2\% at 300 keys, with edge-minus-middle gaps of 3.0 and 3.8 percentage points, respectively. At 1200 keys, exact match falls to 90.0\% and the gap rises to 16.7 points, making the middle drop much clearer.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{eeml_abstract_main_figure.png}
+    \caption{Summary of the reproduction. Left: the edge-minus-middle gap grows from 3.0 percentage points at 140 keys to 3.8 at 300 keys and 16.7 at 1200 keys. Right: on the hardest tested setting (1200 keys), query-aware prompting removes the middle drop entirely in our Gemini runs.}
+    \label{fig:main}
+\end{figure*}
+
+At 1200 keys, edge positions remain perfect in our run while interior positions fall to 92\%, 80\%, and 78\%. Since this sweep finishes with zero provider failures and zero parse failures, the degradation is best explained by model behavior rather than pipeline instability.
+
+Query-aware contextualization, i.e., exposing the retrieval query before the full key-value list rather than only after it, is highly effective in our setup. At 300 and 1200 keys it raises exact match to 100\% and reduces the edge-minus-middle gap from 3.8 and 16.7 points to 0.0. This strongly supports the paper's conclusion that query-aware contextualization can nearly eliminate the key-value retrieval failure mode.
+
+The cross-model check shows that the effect is not uniform across systems. On the 300-key baseline, Llama 3.3 70B reaches 99.2\% exact match with only a 0.5-point gap. The phenomenon is therefore reproducible in our Gemini-based setup, but its magnitude is strongly model-dependent.
+
+\section{Challenges, Critique, and Further Exploration}
+This study reproduces the paper's \emph{phenomenon}, not its exact original numbers. The largest limitation is model mismatch: our primary runs use contemporary API-served models rather than the paper's original systems. The right standard is therefore qualitative reproducibility of the positional effect, not exact numerical agreement.
+
+API serving adds variance absent from purely local inference, including transient provider failures and less direct control over tokenization and deployment details. We mitigate this with manifests, retries, and per-run metadata, but it remains a real source of uncertainty.
+
+Our strongest extension claim is deliberately narrow. We find clear evidence that the positional gap worsens at longer context lengths, but we do not claim a precise breakpoint because we have not yet completed a full 140/300/600/1200 sweep on a single model family under identical prompt and budget settings.
+
+\section{Conclusion}
+Under a constrained API-based setup, we reproduce the key-value positional effect from Liu et al.~\cite{liu2024lost}: the middle drop is mild at 140--300 keys, pronounced at 1200 keys, and eliminated by query-aware prompting, while its magnitude remains strongly model-dependent.
+
+\noindent\textbf{Code repository:} \url{https://github.com/berberberk/lost-in-the-middle}
+
+\begin{thebibliography}{1}
+
+\bibitem{liu2024lost}
+Nelson F.~Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua,
+Fabio Petroni, and Percy Liang.
+\newblock Lost in the Middle: How Language Models Use Long Contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+12:157--173, 2024.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "raw_text": "v2",
+  "expected": {
+    "parsed_prediction": "v2",
+    "parse_method": "raw_strip",
+    "parse_success": true,
+    "parser_notes": []
+  }
+}

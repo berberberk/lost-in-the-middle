@@ -1,0 +1,17 @@
+config_version: 1
+model_name: qwen_3b_local
+
+provider:
+  type: local
+  model: qwen/qwen3-3b
+
+request:
+  max_output_tokens: 32
+  temperature: 0.0
+  top_p: 1.0
+  timeout_seconds: 30
+
+retry:
+  max_retries: 1
+  backoff_initial_seconds: 0.5
+  backoff_max_seconds: 1.0

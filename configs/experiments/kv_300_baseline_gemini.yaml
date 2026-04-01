@@ -1,0 +1,32 @@
+config_version: 1
+experiment_name: kv_300_baseline_gemini
+run_group: litm_repro_v1
+seed: 42
+
+model_config: configs/models/gemini_flash_lite_openrouter.yaml
+prompt_config: configs/prompts/baseline.yaml
+
+subset:
+  name: main_300_5x100
+  kind: single
+  num_keys: 300
+  positions: [0, 74, 149, 224, 299]
+  n_per_position: 100
+
+input:
+  path: data/subsets/kv/main_300_5x100.jsonl
+  num_keys: 300
+
+evaluation:
+  metric_primary: exact_match
+  metric_secondary: normalized_exact_match
+
+logging:
+  save_prompts: true
+  save_raw_responses: true
+  save_usage: true
+  sample_debug_examples: 20
+
+cost_control:
+  max_total_cost_usd: 35.0
+  stop_on_error_rate: 0.25

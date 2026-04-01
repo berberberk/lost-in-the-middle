@@ -1,0 +1,11 @@
+{
+  "raw_text": "v2\nThe value is in the JSON object.",
+  "expected": {
+    "parsed_prediction": "v2",
+    "parse_method": "first_non_empty_line",
+    "parse_success": true,
+    "parser_notes": [
+      "formatting_noise"
+    ]
+  }
+}

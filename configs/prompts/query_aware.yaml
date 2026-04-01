@@ -1,0 +1,13 @@
+config_version: 1
+prompt_name: query_aware
+mode: query_aware
+template_name: kv_query_aware_v1
+template_version: kv_query_aware_v1
+
+instructions:
+  task: Mention the target key before and after the key-value records.
+  format: Return only the value string and nothing else.
+
+output_constraints:
+  return_only_value: true
+  forbid_explanations: true

@@ -1,0 +1,23 @@
+config_version: 1
+model_name: llama33_70b_nitro_openrouter
+
+provider:
+  type: openrouter
+  model: meta-llama/llama-3.3-70b-instruct:nitro
+  api_base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+
+request:
+  max_output_tokens: 64
+  temperature: 0.0
+  top_p: 1.0
+  timeout_seconds: 90
+
+retry:
+  max_retries: 5
+  backoff_initial_seconds: 1.0
+  backoff_max_seconds: 20.0
+
+pricing:
+  input_cost_per_1k_tokens: 0.0001
+  output_cost_per_1k_tokens: 0.00032

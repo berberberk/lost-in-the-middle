@@ -1,0 +1,14 @@
+You are given a JSON object containing key-value pairs.
+Return the value associated with the specified key.
+Return only the value string and nothing else.
+
+JSON:
+{
+  "k0": "v0",
+  "k1": "v1",
+  "k2": "v2",
+  "k3": "v3"
+}
+
+Target key:
+k2
